@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buxgalteriya Xizmatlari — BOXgalteriya</title>
+
+  <!-- SEO -->
+  <meta name="description"
+    content="BOXgalteriya — soliq hisobotlari, kadrlar va moliyaviy hujjatlar bo‘yicha ishonchli buxgalteriya xizmatlari. Dark & gold premium dizayn." />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config (optional tuning) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#FACC15',
+              goldSoft: '#FDE68A'
+            }
+          },
+          boxShadow: {
+            glow: '0 0 30px rgba(250, 204, 21, 0.25)',
+            glowStrong: '0 0 50px rgba(250, 204, 21, 0.45)'
+          },
+          backgroundImage: {
+            'grid-fade': 'radial-gradient(rgba(250, 204, 21, 0.08) 1px, transparent 1px)',
+          },
+          backgroundSize: {
+            'grid-size': '18px 18px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Aurora background */
+    .aurora {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.22), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(255, 255, 0, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255, 200, 0, 0.22), transparent 40%);
+      animation: auroraMove 12s ease-in-out infinite alternate;
+      will-change: background-position, transform, opacity;
+    }
+
+    @keyframes auroraMove {
+      0% {
+        background-position: 20% 20%, 80% 30%, 50% 80%;
+      }
+
+      100% {
+        background-position: 30% 25%, 70% 40%, 60% 75%;
+      }
+    }
+
+    /* Button shine effect */
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .7), transparent);
+      transition: .6s;
+      will-change: left;
+    }
+
+    .shine:hover::before {
+      left: 120%;
+    }
+
+    /* Pricing ribbon */
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: -44px;
+      background: linear-gradient(90deg, #facc15, #fde68a);
+      color: #111827;
+      font-weight: 800;
+      padding: 6px 56px;
+      transform: rotate(45deg);
+      font-size: .8rem;
+      box-shadow: 0 8px 24px rgba(250, 204, 21, .35);
+      letter-spacing: .02em;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(.98);
+      transition: .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Backdrop glass card hover */
+    .glass:hover {
+      background: rgba(31, 41, 55, .7);
+    }
+
+    /* Border gradient utility */
+    .border-gradient {
+      position: relative;
+    }
+
+    .border-gradient::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 1rem;
+      padding: 1px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, .6), rgba(250, 204, 21, .15), rgba(250, 204, 21, .6));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Focus ring nicer */
+    .f-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, .35);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-white font-sans antialiased selection:bg-yellow-400 selection:text-black">
+
+  <!-- Subtle grid background -->
+  <div class="pointer-events-none fixed inset-0 bg-grid-fade bg-grid-size opacity-[0.35]"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar"
+    class="fixed top-0 left-0 w-full z-50 border-b border-gray-800/70 bg-gray-900/60 backdrop-blur-xl transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <span
+          class="inline-flex w-9 h-9 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-200 shadow-glowStrong items-center justify-center">
+          <!-- Simple logo mark -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            class="transition-transform duration-500 group-hover:rotate-12">
+            <path d="M4 7h10a4 4 0 0 1 0 8H8" stroke="#111827" stroke-width="2" stroke-linecap="round" />
+            <path d="M8 7v10M4 15h10" stroke="#111827" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span
+          class="text-2xl font-extrabold italic bg-gradient-to-r from-yellow-400 to-yellow-200 text-transparent bg-clip-text drop-shadow">BOXgalteriya</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:block">
+        <ul class="flex items-center gap-10 text-white/90 font-medium tracking-wide">
+          <li class="relative group"><a href="#xizmatlar" class="hover:text-yellow-300">Xizmatlar</a>
+            <span
+              class="absolute left-0 -bottom-1 h-[2px] w-0 bg-gradient-to-r from-yellow-400 to-yellow-200 transition-all duration-500 group-hover:w-full"></span>
+          </li>
+          <li class="relative group"><a href="#bizhaqimizda" class="hover:text-yellow-300">Biz haqimizda</a>
+            <span
+              class="absolute left-0 -bottom-1 h-[2px] w-0 bg-gradient-to-r from-yellow-400 to-yellow-200 transition-all duration-500 group-hover:w-full"></span>
+          </li>
+          <li class="relative group"><a href="#narxlar" class="hover:text-yellow-300">Narxlar</a>
+            <span
+              class="absolute left-0 -bottom-1 h-[2px] w-0 bg-gradient-to-r from-yellow-400 to-yellow-200 transition-all duration-500 group-hover:w-full"></span>
+          </li>
+          <li class="relative group"><a href="#aloqa" class="hover:text-yellow-300">Aloqa</a>
+            <span
+              class="absolute left-0 -bottom-1 h-[2px] w-0 bg-gradient-to-r from-yellow-400 to-yellow-200 transition-all duration-500 group-hover:w-full"></span>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- CTA -->
+      <div class="hidden md:flex">
+        <a href="#aloqa"
+          class="shine inline-flex items-center gap-2 bg-gradient-to-r from-yellow-300 to-yellow-500 text-gray-900 px-5 py-2.5 rounded-full font-bold shadow-glow transition-transform duration-300 hover:scale-110">
+          Bog‘lanish
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="#111827" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" aria-label="Mobil menyu"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-gray-700 hover:border-yellow-300 transition">
+        <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-800/70 bg-gray-900/80 backdrop-blur-xl">
+      <nav class="max-w-7xl mx-auto px-6 py-4">
+        <ul class="grid gap-3 text-white/90">
+          <li><a class="block px-3 py-2 rounded-lg hover:bg-gray-800/60 hover:text-yellow-300"
+              href="#xizmatlar">Xizmatlar</a></li>
+          <li><a class="block px-3 py-2 rounded-lg hover:bg-gray-800/60 hover:text-yellow-300" href="#bizhaqimizda">Biz
+              haqimizda</a></li>
+          <li><a class="block px-3 py-2 rounded-lg hover:bg-gray-800/60 hover:text-yellow-300"
+              href="#narxlar">Narxlar</a></li>
+          <li><a class="block px-3 py-2 rounded-lg hover:bg-gray-800/60 hover:text-yellow-300" href="#aloqa">Aloqa</a>
+          </li>
+          <li class="pt-2">
+            <a href="#aloqa"
+              class="shine w-full text-center block bg-gradient-to-r from-yellow-300 to-yellow-500 text-black font-bold px-4 py-2.5 rounded-xl">Bog‘lanish</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative h-[100vh] flex items-center justify-center overflow-hidden">
+    <!-- Aurora + accents -->
+    <div class="aurora absolute inset-0"></div>
+    <div class="absolute -top-24 right-10 w-56 h-56 rounded-full blur-3xl opacity-30 bg-yellow-400/40"></div>
+    <div class="absolute bottom-10 -left-10 w-64 h-64 rounded-full blur-3xl opacity-25 bg-yellow-300/30"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <h1
+        class="text-5xl md:text-6xl font-extrabold leading-tight bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-200 text-transparent bg-clip-text drop-shadow-2xl">
+        Buxgalteriya xizmatlari <br class="hidden md:block" /> ishonchli qo‘llab-quvvatlash
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-white/80 leading-relaxed">
+        Hisob-kitob, soliq hisobotlari va moliyaviy tartib — hammasi bizda. Vaqtingizni tejalang, natijani biz
+        kafolatlaymiz.
+      </p>
+      <div class="mt-10 flex items-center justify-center gap-4">
+        <a href="#xizmatlar"
+          class="shine bg-gradient-to-r from-yellow-300 to-yellow-500 text-gray-900 px-7 py-3.5 rounded-full font-bold shadow-glow transition-transform duration-300 hover:scale-110">
+          Xizmatlarni ko‘rish
+        </a>
+        <a href="#aloqa"
+          class="border border-yellow-400 text-yellow-300 px-6 py-3 rounded-full font-semibold hover:bg-yellow-400 hover:text-black transition-transform duration-300 hover:scale-105">
+          Biz bilan bog‘laning
+        </a>
+      </div>
+
+      <!-- Trust bar -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-white/70">
+        <div class="glass border-gradient rounded-2xl p-4 bg-gray-800/40 backdrop-blur reveal">
+          <div class="text-2xl font-extrabold text-yellow-300">10+</div>
+          <div>Yillik tajriba</div>
+        </div>
+        <div class="glass border-gradient rounded-2xl p-4 bg-gray-800/40 backdrop-blur reveal">
+          <div class="text-2xl font-extrabold text-yellow-300">500+</div>
+          <div>Hisobot topshirildi</div>
+        </div>
+        <div class="glass border-gradient rounded-2xl p-4 bg-gray-800/40 backdrop-blur reveal">
+          <div class="text-2xl font-extrabold text-yellow-300">98%</div>
+          <div>Mijozlar qoniqishi</div>
+        </div>
+        <div class="glass border-gradient rounded-2xl p-4 bg-gray-800/40 backdrop-blur reveal">
+          <div class="text-2xl font-extrabold text-yellow-300">24/7</div>
+          <div>Qo‘llab-quvvatlash</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <a href="#xizmatlar"
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 hover:text-yellow-300 transition">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="animate-bounce">
+        <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- XIZMATLAR -->
+  <section id="xizmatlar" class="relative py-24 px-6 bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-yellow-400 reveal">Xizmatlarimiz</h2>
+        <p class="text-gray-300 mt-3 reveal">
+          Buxgalteriya xizmatlarining keng ko‘lamini taqdim etamiz — hammasi tizimli, aniq va tezkor.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14">
+        <!-- Card 1 -->
+        <article
+          class="reveal border-gradient rounded-2xl p-8 bg-gray-800/50 backdrop-blur-lg shadow-xl hover:shadow-glowStrong transition-all duration-500 hover:-translate-y-2">
+          <div
+            class="w-12 h-12 rounded-xl bg-yellow-400/20 border border-yellow-400/30 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M7 12h10M9 17h6" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-yellow-300">Soliq hisobotlari</h3>
+          <p class="text-gray-200/90 mt-3 leading-relaxed">
+            QQS, foyda solig‘i, YTT va boshqa hisobotlar — muddatida, xatosiz, elektron tarzda topshirish.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li>• E-Hisob qo‘llab-quvvatlash</li>
+            <li>• Muddat monitoringi</li>
+            <li>• Soliq rejalashtirish bo‘yicha maslahat</li>
+          </ul>
+        </article>
+
+        <!-- Card 2 -->
+        <article
+          class="reveal border-gradient rounded-2xl p-8 bg-gray-800/50 backdrop-blur-lg shadow-xl hover:shadow-glowStrong transition-all duration-500 hover:-translate-y-2">
+          <div
+            class="w-12 h-12 rounded-xl bg-yellow-400/20 border border-yellow-400/30 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 7h14M7 12h10M9 17h6" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-yellow-300">Maosh va kadrlar</h3>
+          <p class="text-gray-200/90 mt-3 leading-relaxed">
+            Xodimlar hisob-kitobi, mehnat shartnomalari, ta’til va mehnat intizomi bo‘yicha to‘liq yordam.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li>• Payroll (o‘tkazmalar)</li>
+            <li>• Hisobotlar va statistikalar</li>
+            <li>• Kadrlar hujjatlarini yuritish</li>
+          </ul>
+        </article>
+
+        <!-- Card 3 -->
+        <article
+          class="reveal border-gradient rounded-2xl p-8 bg-gray-800/50 backdrop-blur-lg shadow-xl hover:shadow-glowStrong transition-all duration-500 hover:-translate-y-2">
+          <div
+            class="w-12 h-12 rounded-xl bg-yellow-400/20 border border-yellow-400/30 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 8h16M6 12h12M8 16h8" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-yellow-300">Moliyaviy hujjatlar</h3>
+          <p class="text-gray-200/90 mt-3 leading-relaxed">
+            Kassa, bank hujjatlari, schyot-fakturalar, buxgalteriya kitoblari — barchasi yagona tizimda.
+          </p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li>• Kassa / Bank nazorati</li>
+            <li>• Schyot-faktura tekshiruvi</li>
+            <li>• Auditga tayyorgarlik</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NARXLAR -->
+  <section id="narxlar" class="relative py-24 px-6 bg-gray-950">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-yellow-400 reveal">Narxlar</h2>
+        <p class="text-gray-300 mt-3 reveal">Biznesingiz hajmiga mos, shaffof va adolatli tariflar.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14">
+
+        <!-- Start -->
+        <div
+          class="reveal relative rounded-2xl bg-gray-900 border border-gray-800 shadow-xl p-8 flex flex-col items-center hover:scale-[1.02] hover:shadow-glow transition-all duration-500">
+          <h3 class="text-xl font-bold">Start</h3>
+          <p class="text-gray-400 mt-2">Yakka tartibdagi tadbirkorlar uchun</p>
+          <div class="text-3xl font-extrabold text-yellow-300 mt-4">499 000 so‘m/oy</div>
+          <ul class="mt-4 text-gray-300 space-y-2 text-sm">
+            <li>✔ Soliq hisobotlari</li>
+            <li>✔ Maosh hisob-kitobi</li>
+            <li>✔ Konsultatsiya</li>
+          </ul>
+          <a href="#aloqa"
+            class="shine mt-6 bg-yellow-400 text-black px-6 py-2.5 rounded-full font-semibold hover:bg-yellow-300 transition">Buyurtma</a>
+        </div>
+
+        <!-- Biznes (popular) -->
+        <div
+          class="reveal relative rounded-2xl bg-gray-900 border-2 border-yellow-400 shadow-2xl p-8 flex flex-col items-center hover:scale-105 hover:shadow-glowStrong transition-all duration-500">
+          <div class="ribbon">Eng mashhur</div>
+          <h3 class="text-xl font-bold">Biznes</h3>
+          <p class="text-gray-400 mt-2">O‘rta bizneslar uchun</p>
+          <div class="text-3xl font-extrabold text-yellow-300 mt-4">999 000 so‘m/oy</div>
+          <ul class="mt-4 text-gray-300 space-y-2 text-sm">
+            <li>✔ Soliq va moliyaviy hisobotlar</li>
+            <li>✔ Kadrlar hujjatlari</li>
+            <li>✔ Doimiy konsultatsiya</li>
+          </ul>
+          <a href="#aloqa"
+            class="shine mt-6 bg-yellow-400 text-black px-6 py-2.5 rounded-full font-semibold hover:bg-yellow-300 transition">Buyurtma</a>
+        </div>
+
+        <!-- Korporativ -->
+        <div
+          class="reveal relative rounded-2xl bg-gray-900 border border-gray-800 shadow-xl p-8 flex flex-col items-center hover:scale-[1.02] hover:shadow-glow transition-all duration-500">
+          <h3 class="text-xl font-bold">Korporativ</h3>
+          <p class="text-gray-400 mt-2">Katta kompaniyalar uchun</p>
+          <div class="text-2xl font-extrabold text-yellow-300 mt-4">Kelishuv asosida</div>
+          <ul class="mt-4 text-gray-300 space-y-2 text-sm">
+            <li>✔ To‘liq buxgalteriya yuritish</li>
+            <li>✔ Moliyaviy audit</li>
+            <li>✔ Maxsus xizmatlar</li>
+          </ul>
+          <a href="#aloqa"
+            class="shine mt-6 bg-yellow-400 text-black px-6 py-2.5 rounded-full font-semibold hover:bg-yellow-300 transition">Bog‘lanish</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIZ HAQIMIZDA -->
+  <section id="bizhaqimizda" class="relative py-24 px-6 bg-gray-900">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-yellow-400">Biz haqimizda</h2>
+        <p class="mt-6 text-gray-200 leading-relaxed">
+          Maqsadimiz — biznesingizni moliyaviy jihatdan mustahkamlash va sizni ortiqcha tashvishlardan xoli qilish.
+          Tajribali mutaxassislar jamoamiz hisob-kitoblarni aniq, tartibli va zamonaviy uslubda yuritadi.
+        </p>
+        <ul class="mt-6 space-y-3 text-white/85">
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-1 inline-flex w-6 h-6 rounded-lg bg-yellow-400/20 border border-yellow-400/30 items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12l5 5L20 7" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            Sertifikatlangan mutaxassislar
+          </li>
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-1 inline-flex w-6 h-6 rounded-lg bg-yellow-400/20 border border-yellow-400/30 items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12l5 5L20 7" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            Maxfiylik va xavfsizlik siyosati
+          </li>
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-1 inline-flex w-6 h-6 rounded-lg bg-yellow-400/20 border border-yellow-400/30 items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12l5 5L20 7" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            Tezkor aloqa va qo‘llab-quvvatlash
+          </li>
+        </ul>
+      </div>
+
+      <!-- Accent card -->
+      <div class="reveal relative">
+        <!-- Glow Background -->
+        <div
+          class="absolute -inset-2 rounded-3xl bg-gradient-to-r from-yellow-500/30 via-yellow-300/20 to-yellow-100/10 blur-3xl animate-pulse">
+        </div>
+
+        <!-- Card Container -->
+        <div
+          class="relative rounded-3xl bg-gray-900/70 border border-yellow-400/30 shadow-2xl shadow-yellow-400/10 p-10 backdrop-blur-xl">
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 gap-6">
+
+            <!-- Stat Box -->
+            <div
+              class="rounded-2xl p-6 bg-gradient-to-br from-gray-800/80 to-gray-900/80 border border-gray-700 hover:border-yellow-400/50 hover:scale-105 transition transform duration-300">
+              <div class="text-sm text-white/70">Mijozlar</div>
+              <div class="mt-1 text-4xl font-extrabold text-yellow-300 drop-shadow-lg">120+</div>
+            </div>
+
+            <!-- Stat Box -->
+            <div
+              class="rounded-2xl p-6 bg-gradient-to-br from-gray-800/80 to-gray-900/80 border border-gray-700 hover:border-yellow-400/50 hover:scale-105 transition transform duration-300">
+              <div class="text-sm text-white/70">Topshiruvlar</div>
+              <div class="mt-1 text-4xl font-extrabold text-yellow-300 drop-shadow-lg">1.8K</div>
+            </div>
+
+            <!-- Stat Box -->
+            <div
+              class="rounded-2xl p-6 bg-gradient-to-br from-gray-800/80 to-gray-900/80 border border-gray-700 hover:border-yellow-400/50 hover:scale-105 transition transform duration-300">
+              <div class="text-sm text-white/70">Jarayonlar</div>
+              <div class="mt-1 text-xl font-semibold text-yellow-300 drop-shadow-lg">Avtomatlashtirilgan</div>
+            </div>
+
+            <!-- Stat Box -->
+            <div
+              class="rounded-2xl p-6 bg-gradient-to-br from-gray-800/80 to-gray-900/80 border border-gray-700 hover:border-yellow-400/50 hover:scale-105 transition transform duration-300">
+              <div class="text-sm text-white/70">Qo‘llab-quvvatlash</div>
+              <div class="mt-1 text-3xl font-extrabold text-yellow-300 drop-shadow-lg">24/7</div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="mt-8 text-white/80 text-base leading-relaxed text-center">
+            Biznesingizga moslashtirilgan <span class="text-yellow-400 font-semibold">buxgalteriya yechimlari</span> —
+            o‘sishga e’tibor bering, hisobotlarni bizga ishonib topshiring.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="aloqa" class="relative py-24 px-6 bg-gradient-to-b from-gray-950 via-gray-900 to-black">
+    <div class="max-w-4xl mx-auto">
+      <!-- Title -->
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-yellow-400 drop-shadow-lg tracking-wide animate-pulse">
+          Biz bilan bog‘laning
+        </h2>
+        <p class="text-gray-300 mt-3 text-lg">Kontaktlaringizni qoldiring — tez orada aloqaga chiqamiz.</p>
+      </div>
+
+      <!-- Form -->
+      <form
+        class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-900/40 p-8 rounded-2xl border border-gray-800 shadow-2xl backdrop-blur-lg hover:shadow-yellow-500/20 transition">
+
+        <!-- Name -->
+        <div>
+          <label class="block text-sm text-yellow-400 mb-2">Ismingiz</label>
+          <input type="text" required placeholder="Ali"
+            class="w-full px-5 py-3 rounded-xl bg-gray-950 border border-gray-700 text-white placeholder-white/40 
+                  focus:ring-2 focus:ring-yellow-400 focus:border-yellow-300 shadow-inner transition duration-300 hover:border-yellow-400" />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm text-yellow-400 mb-2">Email</label>
+          <input type="email" required placeholder="email@misol.uz"
+            class="w-full px-5 py-3 rounded-xl bg-gray-950 border border-gray-700 text-white placeholder-white/40 
+                  focus:ring-2 focus:ring-yellow-400 focus:border-yellow-300 shadow-inner transition duration-300 hover:border-yellow-400" />
+        </div>
+
+        <!-- Message -->
+        <div class="md:col-span-2">
+          <label class="block text-sm text-yellow-400 mb-2">Xabar</label>
+          <textarea rows="4" required placeholder="Qanday yordam bera olamiz?"
+            class="w-full px-5 py-3 rounded-xl bg-gray-950 border border-gray-700 text-white placeholder-white/40 
+                  focus:ring-2 focus:ring-yellow-400 focus:border-yellow-300 shadow-inner transition duration-300 hover:border-yellow-400"></textarea>
+        </div>
+
+        <!-- Terms + Submit -->
+        <div class="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 mt-4">
+          <!-- Checkbox -->
+          <div class="flex items-center gap-2 text-white/70 text-sm">
+            <input id="terms" type="checkbox" required
+              class="w-4 h-4 rounded border-gray-600 accent-yellow-400 focus:ring-yellow-400">
+            <label for="terms" class="cursor-pointer hover:text-yellow-300 transition">Maxfiylik siyosati bilan
+              tanishdim</label>
+          </div>
+
+          <!-- Button -->
+          <button type="submit"
+            class="group inline-flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-bold 
+                  px-7 py-3 rounded-xl shadow-lg hover:shadow-yellow-400/40 transition-all duration-300 relative overflow-hidden">
+            <span class="relative z-10">Yuborish</span>
+            <svg class="group-hover:translate-x-1 transition" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="#111827" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <!-- Shine effect -->
+            <span
+              class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition duration-700"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="relative py-8 text-center text-gray-400 bg-gray-900 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p>© 2025 <span class="text-yellow-400 font-semibold">BOXgalteriya</span>. Barcha huquqlar himoyalangan.</p>
+        <div class="flex items-center gap-4">
+          <a href="#xizmatlar" class="text-white/70 hover:text-yellow-300">Xizmatlar</a>
+          <span class="text-white/20">•</span>
+          <a href="#narxlar" class="text-white/70 hover:text-yellow-300">Narxlar</a>
+          <span class="text-white/20">•</span>
+          <a href="#aloqa" class="text-white/70 hover:text-yellow-300">Aloqa</a>
+        </div>
+      </div>
+    </div>
+    <!-- Top border glow -->
+    <div
+      class="pointer-events-none absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-yellow-400 to-yellow-200">
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="toTop"
+    class="fixed bottom-6 right-6 hidden items-center justify-center w-12 h-12 rounded-2xl bg-gray-900 border border-gray-700 text-yellow-300 shadow-xl hover:shadow-glow transition">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Sticky navbar shrink + back-to-top visibility
+    const navbar = document.getElementById('navbar');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (y > 24) {
+        navbar.classList.add('shadow-2xl');
+        navbar.classList.add('py-0');
+      } else {
+        navbar.classList.remove('shadow-2xl');
+        navbar.classList.remove('py-0');
+      }
+      toTop.classList.toggle('hidden', y < 400);
+    });
+
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let open = false;
+    menuBtn.addEventListener('click', () => {
+      open = !open;
+      mobileMenu.classList.toggle('hidden', !open);
+      // toggle icon (burger <-> close)
+      menuIcon.innerHTML = open
+        ? `<path d="M6 6l12 12M6 18L18 6" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>`
+        : `<path d="M4 7h16M4 12h16M4 17h16" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>`;
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        open = false;
+        mobileMenu.classList.add('hidden');
+        menuIcon.innerHTML = `<path d="M4 7h16M4 12h16M4 17h16" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>`;
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+
+</html>
